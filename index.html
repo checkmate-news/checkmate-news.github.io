@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkmate - Breaking News & Analysis</title>
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo-section {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #1a1a1a;
+            font-family: Georgia, serif;
+        }
+
+        nav {
+            padding: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 16px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #1a1a1a;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #0066cc;
+            border-bottom-color: #0066cc;
+        }
+
+        /* ===== MAIN CONTENT CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            margin-bottom: 60px;
+        }
+
+        .hero-story {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-story:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: #ffffff;
+        }
+
+        .hero-category {
+            display: inline-block;
+            background-color: #0066cc;
+            color: #ffffff;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            border-radius: 2px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            font-family: Georgia, serif;
+        }
+
+        .hero-excerpt {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #1a1a1a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== ARTICLE GRID ===== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .article-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .article-content {
+            padding: 20px;
+        }
+
+        .article-category {
+            display: inline-block;
+            background-color: #f0f0f0;
+            color: #1a1a1a;
+            padding: 4px 10px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-radius: 2px;
+        }
+
+        .article-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .article-title:hover {
+            color: #0066cc;
+        }
+
+        .article-excerpt {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .article-meta {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* ===== POST PAGE STYLES ===== */
+        .post-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .post-header {
+            margin-bottom: 40px;
+        }
+
+        .post-category {
+            display: inline-block;
+            background-color: #0066cc;
+            color: #ffffff;
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border-radius: 2px;
+        }
+
+        .post-title {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-family: Georgia, serif;
+            color: #1a1a1a;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.95rem;
+            color: #666;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .post-author {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .post-featured-image {
+            width: 100%;
+            height: auto;
+            margin: 40px 0;
+            border-radius: 4px;
+        }
+
+        .post-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #1a1a1a;
+        }
+
+        .post-content p {
+            margin-bottom: 24px;
+        }
+
+        .post-content h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            line-height: 1.3;
+        }
+
+        .post-content h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 30px 0 16px;
+            line-height: 1.4;
+        }
+
+        .post-content blockquote {
+            margin: 30px 0;
+            padding: 20px 30px;
+            border-left: 4px solid #0066cc;
+            background-color: #f8f8f8;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #333;
+        }
+
+        .post-content ul, .post-content ol {
+            margin: 20px 0 20px 30px;
+        }
+
+        .post-content li {
+            margin-bottom: 10px;
+        }
+
+        /* ===== CONTACT FORM ===== */
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-intro {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .contact-form {
+            background-color: #f8f8f8;
+            padding: 40px;
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d0d0d0;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background-color: #0066cc;
+            color: #ffffff;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #0052a3;
+        }
+
+        /* ===== ABOUT PAGE ===== */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .about-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            color: #1a1a1a;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .footer-nav {
+            margin-bottom: 20px;
+        }
+
+        .footer-nav a {
+            color: #ffffff;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: #0066cc;
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+            }
+
+            nav ul li a {
+                padding: 12px 16px;
+                font-size: 0.85rem;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .hero-content {
+                padding: 24px;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-excerpt {
+                font-size: 1rem;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .post-title {
+                font-size: 2rem;
+            }
+
+            .post-content {
+                font-size: 1rem;
+            }
+
+            .contact-form {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo">Checkmate</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="business.html">Business</a></li>
+                    <li><a href="tech.html">Tech</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <a href="post.html" class="hero-story">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=500&fit=crop" alt="Global Markets" class="hero-image">
+                <div class="hero-content">
+                    <span class="hero-category">Business</span>
+                    <h1 class="hero-title">Global Markets Rally as Economic Indicators Show Unexpected Strength</h1>
+                    <p class="hero-excerpt">Major stock indices reached new heights today as investors responded positively to stronger-than-expected employment data and corporate earnings reports.</p>
+                </div>
+            </a>
+        </section>
+
+        <!-- BUSINESS SECTION -->
+        <section>
+            <h2 class="section-title">Business News</h2>
+            <div class="articles-grid">
+                <article class="article-card">
+                    <a href="post.html">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=220&fit=crop" alt="Tech Startup" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Business</span>
+                            <h3 class="article-title">Tech Startups Secure Record Funding in Q4</h3>
+                            <p class="article-excerpt">Venture capital investments in technology startups reached unprecedented levels this quarter, signaling strong confidence in innovation.</p>
+                            <div class="article-meta">By Sarah Johnson • 2 hours ago</div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="article-card">
+                    <a href="post.html">
+                        <img src="https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?w=400&h=220&fit=crop" alt="Retail Trends" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Business</span>
+                            <h3 class="article-title">Retail Giants Adapt to Changing Consumer Behavior</h3>
+                            <p class="article-excerpt">Major retailers are transforming their strategies to meet evolving customer expectations in the digital age.</p>
+                            <div class="article-meta">By Michael Chen • 5 hours ago</div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="article-card">
+                    <a href="post.html">
+                        <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=400&h=220&fit=crop" alt="Cryptocurrency" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Business</span>
+                            <h3 class="article-title">Cryptocurrency Regulations Face Global Scrutiny</h3>
+                            <p class="article-excerpt">Governments worldwide are moving to establish comprehensive frameworks for digital currency oversight.</p>
+                            <div class="article-meta">By David Park • 8 hours ago</div>
+                        </div>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- TECH SECTION -->
+        <section>
+            <h2 class="section-title">Technology News</h2>
+            <div class="articles-grid">
+                <article class="article-card">
+                    <a href="post.html">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=220&fit=crop" alt="AI Technology" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Tech</span>
+                            <h3 class="article-title">AI Breakthroughs Transform Healthcare Diagnostics</h3>
+                            <p class="article-excerpt">New artificial intelligence systems are achieving remarkable accuracy in early disease detection, revolutionizing medical care.</p>
+                            <div class="article-meta">By Emma Rodriguez • 3 hours ago</div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="article-card">
+                    <a href="post.html">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=220&fit=crop" alt="Quantum Computing" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Tech</span>
+                            <h3 class="article-title">Quantum Computing Reaches New Milestone</h3>
+                            <p class="article-excerpt">Researchers announce breakthrough in quantum error correction, bringing practical applications closer to reality.</p>
+                            <div class="article-meta">By James Wilson • 6 hours ago</div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="article-card">
+                    <a href="post.html">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=220&fit=crop" alt="Cybersecurity" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Tech</span>
+                            <h3 class="article-title">Cybersecurity Threats Evolve with New Technologies</h3>
+                            <p class="article-excerpt">Experts warn of sophisticated attacks targeting emerging technologies, urging companies to strengthen defenses.</p>
+                            <div class="article-meta">By Lisa Thompson • 10 hours ago</div>
+                        </div>
+                    </a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">Checkmate</div>
+            <nav class="footer-nav">
+                <a href="index.html">Home</a>
+                <a href="business.html">Business</a>
+                <a href="tech.html">Tech</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <p class="footer-copyright">&copy; 2026 Checkmate News. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
